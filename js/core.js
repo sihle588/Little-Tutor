@@ -93,12 +93,12 @@ function loadSession(){
 }
 /* learner pages are for learners, the tutor dashboard is for the tutor */
 function requireLogin(tutorOnly){
-  if(!loadSession()){location.replace('login.html');return false}
-  if(tutorOnly&&realRole!=='tutor'){location.replace('index.html');return false}
+  if(!loadSession()){location.replace('index.html');return false}
+  if(tutorOnly&&realRole!=='tutor'){location.replace('home.html');return false}
   if(!tutorOnly&&realRole==='tutor'){location.replace('tutor.html');return false}
   return true;
 }
-function logout(){save();try{sess.removeItem('lt_session')}catch(e){}location.href='login.html'}
+function logout(){save();try{sess.removeItem('lt_session')}catch(e){}location.href='index.html'}
 
 /* ---------- header ---------- */
 function refreshHeader(){if($('streakN'))$('streakN').textContent=streakNow();if($('starCount'))$('starCount').textContent=P.stars}

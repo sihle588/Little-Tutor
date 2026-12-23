@@ -1,7 +1,8 @@
 /* Login / Register page (learners register themselves; the tutor account is a demo account) */
 var mode='login';
-function goHome(){location.replace(realRole==='tutor'?'tutor.html':'index.html')}
-if(loadSession())goHome();
+function goHome(){location.replace(realRole==='tutor'?'tutor.html':'home.html')}
+/* opening the front door always starts logged out, so the login page comes first */
+try{sess.removeItem('lt_session')}catch(e){}
 
 function setMode(m){mode=m;
   $('aLogin').classList.toggle('on',m==='login');$('aReg').classList.toggle('on',m==='register');
@@ -16,7 +17,7 @@ async function go(){
   if(mode==='register'){
     if(!n){err.textContent='Please enter your first name.';return}
     if(!g){err.textContent='Please choose your grade.';return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u)){err.textContent='Please enter a valid email address.';return}
+    if(!/^[^@\s]+@[^@\s]+$/.test(u)){err.textContent='Please enter a valid email address.';return}
     if(p.length<6){err.textContent='Password must be at least 6 characters.';return}
     if(has(u)){err.textContent='That email is already registered.';return}
     var salt=hex(crypto.getRandomValues(new Uint8Array(8)));

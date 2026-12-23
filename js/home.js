@@ -10,7 +10,7 @@ function renderHome(){
   $('week').innerHTML=h;
 
   var list=$('tasks'),n=0,t=0;list.innerHTML='';
- (inClass()?c.homework:[]).slice(-6).forEach
+  (inClass()?c.homework:[]).slice(-6).forEach(function(w){t++;if(w.done&&w.done[cur])n++;list.appendChild(tutorTaskEl(w))});
   S.forEach(function(s){s.hw.forEach(function(w){if(w.today){t++;if(P.hw[w.id]===today())n++;list.appendChild(taskEl(s,w))}})});
   if(!t)list.innerHTML='<div class="note">Nothing to do today. Enjoy your day!</div>';
   $('count').textContent=n+' of '+t+' done';
@@ -33,7 +33,12 @@ function renderFromTutor(c){
     seen[r.hw]=1;any=true;
     var d=document.createElement('div');d.className='tmsg remind';d.textContent='Reminder: please finish '+h.subject+' – '+h.task;box.appendChild(d);
   });
-  (inClass()?c.messages:[]).slice(0,3).forEach
+    (c.feedback||[]).filter(function(f){return f.to===cur}).slice(0,5).forEach(function(f){
+    any=true;var d=document.createElement('div');d.className='tmsg';
+    var s=document.createElement('small');s.textContent='Feedback for you · '+new Date(f.date).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+    d.appendChild(s);d.appendChild(document.createTextNode(f.text));box.appendChild(d);
+  });
+  (inClass()?c.messages:[]).slice(0,3).forEach(function(m){
     any=true;var d=document.createElement('div');d.className='tmsg';
     var s=document.createElement('small');s.textContent=new Date(m.date).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'});
     d.appendChild(s);d.appendChild(document.createTextNode(m.text));box.appendChild(d);

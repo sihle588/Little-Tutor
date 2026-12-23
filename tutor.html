@@ -13,10 +13,6 @@
 <header class="t-header">
   <div class="t-wrap t-bar">
     <div class="t-logo">Little Tutor <span>Tutor Dashboard</span></div>
-    <div class="viewswitch" id="vswitch" hidden>
-      <a href="index.html" data-vs="learner">Learner View</a>
-      <a href="tutor.html" data-vs="tutor">Tutor View</a>
-    </div>
     <div class="t-user">
       <div class="t-avatar" id="avatar">L</div>
       <button class="t-link" id="logout">Log out</button>
@@ -27,11 +23,51 @@
 <main class="t-wrap">
 
   <section class="t-banner">
-    <h1 id="tBanner">Grade 10A · Learners · Today</h1>
+    <h1 id="tBanner">Your class</h1>
     <p id="tHello"></p>
   </section>
 
   <div class="t-grid">
+
+    <!-- My learners -->
+    <section class="t-card t-wide">
+      <h2>My Learners <span class="t-count" id="lCount"></span></h2>
+      <p class="t-note">Step 1: add your learners here. Then use the cards below to track attendance, homework and progress.</p>
+
+      <h3>Add one learner</h3>
+      <div class="t-form">
+        <input class="t-input" id="lName" placeholder="Learner name" maxlength="30">
+        <input class="t-input" id="lEmail" placeholder="Learner email (their login)" maxlength="60" inputmode="email">
+        <input class="t-input" id="lPass" type="text" placeholder="Temporary password (blank = create one)" maxlength="30">
+        <button class="t-btn" id="lAdd">Add learner</button>
+      </div>
+      <p class="t-msg" id="lStatus"></p>
+
+      <details class="t-details" open>
+        <summary>Add many learners at once (paste a list)</summary>
+        <p class="t-note">One learner per line, like this: <b>Name, email, password</b>. The email and the password are optional. If you leave them out, a login and a password are created for you.</p>
+        <textarea class="t-input" id="bText" rows="7" placeholder="Thabo Mokoena, thabo@gmail.com, pass1234&#10;Lerato Dlamini, lerato@gmail.com&#10;Sipho Nkosi"></textarea>
+        <button class="t-btn" id="bAdd">Add all learners</button>
+        <p class="t-msg" id="bStatus"></p>
+        <div id="bResult"></div>
+      </details>
+
+      <h3>Your class list</h3>
+      <div id="lList"></div>
+
+      <details class="t-details">
+        <summary>Class settings</summary>
+        <div class="t-form">
+          <input class="t-input" id="cName" placeholder="Class name (e.g. Grade 10A)" maxlength="30">
+          <select class="t-input" id="cGrade" aria-label="Grade for new learners">
+            <option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option>
+            <option value="11">Grade 11</option><option value="12">Grade 12</option>
+          </select>
+          <button class="t-btn" id="cSave">Save class</button>
+        </div>
+        <p class="t-note">New learners you add join this grade and see its subjects.</p>
+      </details>
+    </section>
 
     <!-- Attendance -->
     <section class="t-card">
@@ -40,12 +76,10 @@
         <div class="t-stat good"><b id="aCame">0</b><span>Came</span></div>
         <div class="t-stat bad"><b id="aAbs">0</b><span>Absent</span></div>
       </div>
-      <h3>Absent learners <small>(click a name to mark present)</small></h3>
+      <h3>Absent today <small>(click a name to mark present)</small></h3>
       <div class="t-chips" id="aList"></div>
-      <details class="t-details">
-        <summary>Mark attendance for the whole class</summary>
-        <div class="t-chips" id="aAll"></div>
-      </details>
+      <h3>Whole class <small>(click a name to mark absent or present)</small></h3>
+      <div class="t-chips" id="aAll"></div>
     </section>
 
     <!-- Homework tracker -->
@@ -65,8 +99,11 @@
     <!-- Struggling -->
     <section class="t-card">
       <h2>Who Is Struggling</h2>
+      <select class="t-input" id="sSel" aria-label="Choose quiz"></select>
       <p class="t-lead" id="sHead"></p>
       <div class="t-chips" id="sList"></div>
+      <h3 id="sOkH">Not struggling</h3>
+      <div class="t-chips" id="sOk"></div>
       <button class="t-btn" id="sExtra">Give Extra Lesson</button>
       <p class="t-note" id="sStatus"></p>
     </section>
@@ -85,6 +122,17 @@
       <button class="t-btn" id="mSend">Send to all learners</button>
       <p class="t-note" id="mStatus"></p>
       <div id="mSent"></div>
+    </section>
+
+    <!-- Feedback to one learner -->
+    <section class="t-card">
+      <h2>Feedback To A Learner</h2>
+      <p class="t-note">Write feedback for one learner. They see it on their dashboard.</p>
+      <select class="t-input" id="fSel" aria-label="Choose learner"></select>
+      <textarea class="t-input" id="fText" rows="3" maxlength="400" placeholder="e.g. Well done on your fractions quiz. Please practise simplifying fractions."></textarea>
+      <button class="t-btn" id="fSend">Send feedback</button>
+      <p class="t-msg" id="fStatus"></p>
+      <div id="fSent"></div>
     </section>
 
     <!-- Add homework -->
