@@ -14,6 +14,30 @@ Anele, Bongani, Refilwe, Mpho, Zodwa, Karabo, Neo, Lindiwe, Siyabonga, Amahle, T
 Other grades: mandla.learner (Gr 8), busisiwe.learner (Gr 9), kabelo.learner (Gr 11), nandi.learner (Gr 12), all `@gmail.com`, password `learner123`.
 New learners can register and choose Grade 8 to 12.
 
+## Features
+- Login and registration with two roles: learner and tutor
+- Learner dashboard: homework to-do list, subject search, quizzes with instant feedback,
+  AI tutor (scripted), stars, streaks and badges
+- Tutor dashboard: add learners (one by one or paste a list), attendance, homework tracker,
+  who is struggling / doing well, class messages, feedback to one learner, add homework
+- Homework can only be ticked after the learner shows they did it
+- Tutor and learner views stay in sync through shared localStorage data
+
+## Try it
+Tutor login: `likuwe.tutor@gmail.com` / `tutor123`
+Add learners from the tutor dashboard, then log in as one of them to see their view.
+
+## Tech
+HTML, CSS, JavaScript (no frameworks) · localStorage · Web Crypto (salted SHA-256 password hashing)
+
+## Limitations
+This is a prototype. Data stays in one browser, the login is for demonstration only,
+the AI tutor is scripted, and Grades 9 to 12 only have sample Maths content.
+
+## Next steps
+Real backend and authentication (for example Supabase), CAPS-aligned content for all subjects,
+a live AI tutor, and a guardian report.
+
 ## Structure
 ```
 login.html, forgot-password.html      Login / Register / Forgot password
