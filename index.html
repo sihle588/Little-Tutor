@@ -3,41 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Log in – Little Tutor</title>
+<title>Little Tutor – Your personal tutor for Grade 8 to 12</title>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
-<body class="auth-page">
+<body>
 
-<div class="auth-card">
-  <h1>Little Tutor</h1>
-  <p>Grade 8 to 12 learning. Log in to see your own work. Your progress is private to you.</p>
-  <div class="atabs"><button class="tab on" id="aLogin">Log in</button><button class="tab" id="aReg">Register</button></div>
-  <input id="aName" placeholder="Your first name" maxlength="20" autocomplete="given-name" style="display:none">
-  <select id="aGrade" style="display:none">
-    <option value="">Choose your grade</option>
-    <option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option>
-    <option value="11">Grade 11</option><option value="12">Grade 12</option>
-  </select>
-  <input id="aUser" placeholder="Email address" maxlength="60" autocomplete="username" inputmode="email">
-  <input id="aPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
-  <p><a class="link" href="forgot-password.html">Forgot password?</a></p>
-  <div class="err" id="aErr"></div>
-  <button class="go" id="aGo">Log in</button>
-  <div class="demo-box" id="demoBox">
-    <b>Tutor demo login</b>
-    <div><button class="link" id="dTutor">Use tutor login</button> likuwe.tutor@gmail.com · tutor123</div>
-    <div>Learners: your tutor adds you to the class, or register yourself and give your email to your tutor.</div>
+<header class="site-header">
+  <div class="wrap topbar">
+    <div class="logo">Little Tutor</div>
+    <div class="nav"></div>
+    <a class="link" href="login.html">Log in</a>
   </div>
-  <p>Using a shared device? Always log out when you are done.</p>
-</div>
+</header>
 
-<script src="js/data.js"></script>
-<script src="js/content/grade8.js"></script>
-<script src="js/content/grade9.js"></script>
-<script src="js/content/grade10.js"></script>
-<script src="js/content/grade11.js"></script>
-<script src="js/content/grade12.js"></script>
-<script src="js/core.js"></script>
-<script src="js/login.js"></script>
+<main class="wrap">
+
+  <!-- Hero -->
+  <section class="l-hero">
+    <h1>Your own tutor, every day</h1>
+    <p>Little Tutor helps Grade 8 to 12 learners stay on top of homework, practise with instant-feedback quizzes and get help when they are stuck. Tutors can see who needs support.</p>
+    <a class="go l-cta" href="login.html">Get started</a>
+    <a class="link l-login" href="login.html">I already have an account</a>
+  </section>
+
+  <!-- For learners -->
+  <section class="l-section">
+    <h2>For learners</h2>
+    <p>Everything you need to keep up at school.</p>
+    <div class="grid">
+      <div class="card l-card"><h3>Homework to-do list</h3><p>See today’s school work in one place and tick it off once it is really done.</p></div>
+      <div class="card l-card"><h3>Quizzes with instant feedback</h3><p>Short quizzes tell you straight away what you got right and why.</p></div>
+      <div class="card l-card"><h3>AI tutor</h3><p>Pick a subject and get a clear explanation, an example and a question to check you understood.</p></div>
+      <div class="card l-card"><h3>Stars and streaks</h3><p>Earn stars, build a daily streak and collect badges for working consistently.</p></div>
+    </div>
+  </section>
+
+  <!-- For tutors -->
+  <section class="l-section">
+    <h2>For tutors</h2>
+    <p>Know how your whole class is doing, without waiting for term reports.</p>
+    <div class="grid">
+      <div class="card l-card"><h3>Attendance</h3><p>See who came and who is absent in one click.</p></div>
+      <div class="card l-card"><h3>Homework tracker</h3><p>Know who did the homework and send a reminder to those who did not.</p></div>
+      <div class="card l-card"><h3>Who needs help</h3><p>Spot learners who are struggling and send them an extra lesson.</p></div>
+      <div class="card l-card"><h3>Feedback and messages</h3><p>Send feedback to one learner or a message to the whole class.</p></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="l-section">
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card l-card"><div class="l-step">1</div><h3>Log in</h3><p>Your tutor gives you a login, or you register yourself.</p></div>
+      <div class="card l-card"><div class="l-step">2</div><h3>Do your work</h3><p>Finish homework, take quizzes and ask the AI tutor when you are stuck.</p></div>
+      <div class="card l-card"><div class="l-step">3</div><h3>Grow</h3><p>Earn stars, keep your streak and read your tutor’s feedback.</p></div>
+    </div>
+  </section>
+
+  <div class="l-end"><a class="go" href="login.html">Get started</a></div>
+</main>
+
+<footer class="wrap foot">Little Tutor · Learning support for Grade 8 to 12</footer>
+
 </body>
 </html>

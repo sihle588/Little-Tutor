@@ -71,6 +71,7 @@ function attendanceToday(c){
   if(!c.attendance[today()]){c.attendance[today()]={};saveClass(c)}
   return c.attendance[today()];
 }
+
 /* refresh a page when the other tab (tutor or learner) changes shared data */
 function liveSync(fn){
   window.addEventListener('storage',function(e){
@@ -93,12 +94,12 @@ function loadSession(){
 }
 /* learner pages are for learners, the tutor dashboard is for the tutor */
 function requireLogin(tutorOnly){
-  if(!loadSession()){location.replace('index.html');return false}
+  if(!loadSession()){location.replace('login.html');return false}
   if(tutorOnly&&realRole!=='tutor'){location.replace('home.html');return false}
   if(!tutorOnly&&realRole==='tutor'){location.replace('tutor.html');return false}
   return true;
 }
-function logout(){save();try{sess.removeItem('lt_session')}catch(e){}location.href='index.html'}
+function logout(){save();try{sess.removeItem('lt_session')}catch(e){}location.href='login.html'}
 
 /* ---------- header ---------- */
 function refreshHeader(){if($('streakN'))$('streakN').textContent=streakNow();if($('starCount'))$('starCount').textContent=P.stars}
